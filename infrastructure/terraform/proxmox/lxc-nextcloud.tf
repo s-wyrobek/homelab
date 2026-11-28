@@ -7,8 +7,8 @@ resource "proxmox_virtual_environment_container" "nextcloud" {
     hostname = "Disk-Nextcloud"
     ip_config {
       ipv4 {
-        address = "192.168.1.102/24"
-        gateway = "192.168.1.1"
+        address = "192.168.167.102/24"
+        gateway = "192.168.167.1"
       }
     }
   }

@@ -8,7 +8,7 @@
 #   PKI_TTL=168h ./scripts/renew-nginx-cert.sh   # krótszy certyfikat
 set -euo pipefail
 
-VAULT_ADDR="${VAULT_ADDR:-http://192.168.1.106:8200}"
+VAULT_ADDR="${VAULT_ADDR:-http://192.168.167.106:8200}"
 PKI_PATH="${PKI_PATH:-pki}"
 PKI_ROLE="${PKI_ROLE:-homelab-dot-home}"
 PKI_TTL="${PKI_TTL:-720h}"           # = max_ttl roli homelab-dot-home
@@ -76,5 +76,5 @@ ssh "$NGINX_HOST" "set -e
 
 echo "Sprawdzenie na żywo:"
 sleep 2   # reload jest asynchroniczny — daj workerom chwilę na wymianę
-echo | openssl s_client -connect 192.168.1.103:443 -servername dash.home 2>/dev/null \
+echo | openssl s_client -connect 192.168.167.103:443 -servername dash.home 2>/dev/null \
   | openssl x509 -noout -enddate

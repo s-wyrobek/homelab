@@ -1,11 +1,11 @@
 # Cloud-Floci
 
 Open-source (MIT) emulator AWS, zastępuje LocalStack Pro. Działa na **LXC 107
-`Cloud-Floci`** (`192.168.1.107:4566`, SSH alias `cloud-floci`), katalog `~/floci`.
+`Cloud-Floci`** (`192.168.167.107:4566`, SSH alias `cloud-floci`), katalog `~/floci`.
 
 | Dostęp | Adres |
 |--------|-------|
-| Bezpośrednio | `http://192.168.1.107:4566` |
+| Bezpośrednio | `http://192.168.167.107:4566` |
 | Przez Nginx | `https://floci.home`, `https://localstack.home` (alias dla starych skryptów) |
 
 Floci mówi API LocalStacka (łącznie z `/_localstack/health`), więc `aws --endpoint-url`

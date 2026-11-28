@@ -5,7 +5,7 @@
         icon: proxmox.png
         widget:
           type: proxmox
-          url: https://192.168.1.252:8006
+          url: https://192.168.167.252:8006
           username: root@pam!homepage
           password: "{{HOMEPAGE_VAR_PROXMOX_TOKEN}}"
           node: Proxmox
@@ -17,7 +17,7 @@
         icon: adguard-home.png
         widget:
           type: adguard
-          url: http://192.168.1.253
+          url: http://192.168.167.253
           username: szymon
           password: "{{HOMEPAGE_VAR_ADGUARD_PASSWORD}}"
     - Router:
@@ -72,7 +72,7 @@
         showStats: true
         widget:
           type: nextcloud
-          url: http://192.168.1.102:8080
+          url: http://192.168.167.102:8080
           username: admin
           password: "{{HOMEPAGE_VAR_NEXTCLOUD_PASSWORD}}"
 

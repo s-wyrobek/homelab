@@ -120,7 +120,7 @@ alias gl='git log --oneline -10'
 export PATH=$PATH:~/.local/bin
 
 # ---- Floci endpoint (LXC 107) ----
-export AWS_ENDPOINT_URL=http://192.168.1.107:4566
+export AWS_ENDPOINT_URL=http://192.168.167.107:4566
 
 # ---- SSH agent ----
 if [ -f ~/.ssh/id_ed25519 ]; then
@@ -143,7 +143,7 @@ fi
 echo "🔒 Configuring DNS..."
 sudo tee /etc/systemd/resolved.conf > /dev/null << 'EOF'
 [Resolve]
-DNS=192.168.1.253
+DNS=192.168.167.253
 FallbackDNS=1.1.1.1
 DNSStubListener=yes
 EOF

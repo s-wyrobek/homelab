@@ -7,8 +7,8 @@ resource "proxmox_virtual_environment_container" "ProxmoxZabbix" {
     hostname = "Monitor-Zabbix"
     ip_config {
       ipv4 {
-        address = "192.168.1.105/24"
-        gateway = "192.168.1.1"
+        address = "192.168.167.105/24"
+        gateway = "192.168.167.1"
       }
     }
   }

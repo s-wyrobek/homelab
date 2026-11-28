@@ -32,8 +32,8 @@ without a discrete card, and the 4C/8T budget is plenty for the current workload
 
 | Endpoint     | Address                          | Notes                         |
 |--------------|----------------------------------|-------------------------------|
-| Web UI       | `https://192.168.1.252:8006`     | Admin only, root via PAM      |
-| SSH          | `ssh root@192.168.1.252`         | Key-based auth (no passwords) |
+| Web UI       | `https://192.168.167.252:8006`     | Admin only, root via PAM      |
+| SSH          | `ssh root@192.168.167.252`         | Key-based auth (no passwords) |
 
 Web UI access is restricted to the LAN. No port is exposed to the internet.
 Remote access goes through the NetBird mesh (Pi bastion), not by exposing the Proxmox UI.
@@ -44,13 +44,13 @@ Remote access goes through the NetBird mesh (Pi bastion), not by exposing the Pr
 
 | ID  | Hostname    | Type | IP             | vCPU | RAM    | Role                                         |
 |-----|-------------|------|----------------|------|--------|----------------------------------------------|
-| 100 | Debian-01      | VM   | 192.168.1.24   | 4    | 4 GB   | k3s node (Traefik, Grafana, Prometheus, n8n) |
-| 102 | Disk-Nextcloud | LXC  | 192.168.1.102  | 2    | 2 GB   | Nextcloud + MariaDB (Docker)                 |
-| 103 | Proxy-Nginx    | LXC  | 192.168.1.103  | 1    | 512 MB | Nginx reverse proxy + wildcard TLS           |
-| 105 | Monitor-Zabbix | LXC  | 192.168.1.105  | 2    | 4 GB   | Zabbix server                                |
-| 106 | Secrets-Vault  | LXC  | 192.168.1.106  | 2    | 1 GB   | HashiCorp Vault (PKI for `*.home`)           |
-| 107 | Cloud-Floci    | LXC  | 192.168.1.107  | 2    | 2 GB   | Cloud-Floci (LocalStack replacement)         |
-| 108 | Dash-Homepage  | LXC  | 192.168.1.108  | 1    | 1 GB   | Homepage dashboard (Docker)                  |
+| 100 | Debian-01      | VM   | 192.168.167.24   | 4    | 4 GB   | k3s node (Traefik, Grafana, Prometheus, n8n) |
+| 102 | Disk-Nextcloud | LXC  | 192.168.167.102  | 2    | 2 GB   | Nextcloud + MariaDB (Docker)                 |
+| 103 | Proxy-Nginx    | LXC  | 192.168.167.103  | 1    | 512 MB | Nginx reverse proxy + wildcard TLS           |
+| 105 | Monitor-Zabbix | LXC  | 192.168.167.105  | 2    | 4 GB   | Zabbix server                                |
+| 106 | Secrets-Vault  | LXC  | 192.168.167.106  | 2    | 1 GB   | HashiCorp Vault (PKI for `*.home`)           |
+| 107 | Cloud-Floci    | LXC  | 192.168.167.107  | 2    | 2 GB   | Cloud-Floci (LocalStack replacement)         |
+| 108 | Dash-Homepage  | LXC  | 192.168.167.108  | 1    | 1 GB   | Homepage dashboard (Docker)                  |
 
 LXC VMIDs match the last octet of their IP. Retired: 101 `dns` (→ AdGuard on the Pi), 104 `wireguard` (→ NetBird).
 
@@ -61,8 +61,9 @@ VMs are used where a full kernel is required (Docker host, future k3s nodes).
 
 ## Conventions
 
-- Static IPs from `192.168.1.0/24` for all infrastructure hosts.
-- DHCP reservations match the static configuration to avoid surprises.
+- LAN is `192.168.167.0/24` (renumbered from `192.168.1.0/24` on 2026-11-28, see [runbook](../../docs/network-renumber-192.168.167.md)).
+- LXC containers have static IPs set in Proxmox (`pct` / Terraform), VMID = last octet.
+- Physical hosts and the k3s VM get their address from DHCP reservations (MAC → IP) on the router; the Proxmox host is additionally static in `/etc/network/interfaces`.
 - Hostnames are short and match the role (`dns`, `nextcloud`, `debian-01`).
 - All hosts resolve `*.home` via the AdGuard Home instance.
 

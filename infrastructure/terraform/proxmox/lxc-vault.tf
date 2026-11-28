@@ -6,8 +6,8 @@ resource "proxmox_virtual_environment_container" "ProxmoxVault" {
     hostname = "Secrets-Vault"
     ip_config {
       ipv4 {
-        address = "192.168.1.106/24"
-        gateway = "192.168.1.1"
+        address = "192.168.167.106/24"
+        gateway = "192.168.167.1"
       }
     }
   }

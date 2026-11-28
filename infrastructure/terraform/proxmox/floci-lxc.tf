@@ -7,8 +7,8 @@ resource "proxmox_virtual_environment_container" "floci" {
     hostname = "Cloud-Floci"
     ip_config {
       ipv4 {
-        address = "192.168.1.107/24"
-        gateway = "192.168.1.1"
+        address = "192.168.167.107/24"
+        gateway = "192.168.167.1"
       }
     }
   }

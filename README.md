@@ -34,17 +34,17 @@ Used as a learning environment for infrastructure, networking, automation, and s
 
 | Host           | Type | IP                       | Role                                          | OS             |
 | -------------- | ---- | ------------------------ | ---------------------------------------------- | -------------- |
-| Proxmox        | Host | 192.168.1.252            | Proxmox VE hypervisor                          | Proxmox VE 9.1 |
-| Ninkear        | WS   | 192.168.1.22              | Primary workstation                            | Ubuntu 26.04   |
-| T490           | WS   | 192.168.1.23              | Headless spare node (LocalStack retired)       | EndeavourOS    |
-| debian-01      | VM   | 192.168.1.24              | k3s cluster (VMID 100)                         | Debian 12      |
-| Raspberry Pi 4B| SBC  | 192.168.1.253             | NetBird routing peer + AdGuard Home (DNS)      | Raspberry Pi OS Lite |
-| Disk-Nextcloud | LXC 102 | 192.168.1.102          | Nextcloud + MariaDB (Docker, :8080)            | Debian 12      |
-| Proxy-Nginx    | LXC 103 | 192.168.1.103          | Nginx reverse proxy + TLS                      | Debian 12      |
-| Monitor-Zabbix | LXC 105 | 192.168.1.105          | Zabbix monitoring server                       | Debian 12      |
-| Secrets-Vault  | LXC 106 | 192.168.1.106          | HashiCorp Vault (PKI for `*.home`)             | Debian 12      |
-| Cloud-Floci    | LXC 107 | 192.168.1.107          | Cloud-Floci (LocalStack replacement, :4566)    | Debian 12      |
-| Dash-Homepage  | LXC 108 | 192.168.1.108          | Homepage dashboard (Docker, :3000)             | Debian 12      |
+| Proxmox        | Host | 192.168.167.252            | Proxmox VE hypervisor                          | Proxmox VE 9.1 |
+| Ninkear        | WS   | 192.168.167.22              | Primary workstation                            | Ubuntu 26.04   |
+| T490           | WS   | 192.168.167.23              | Headless spare node (LocalStack retired)       | EndeavourOS    |
+| debian-01      | VM   | 192.168.167.24              | k3s cluster (VMID 100)                         | Debian 12      |
+| Raspberry Pi 4B| SBC  | 192.168.167.253             | NetBird routing peer + AdGuard Home (DNS)      | Raspberry Pi OS Lite |
+| Disk-Nextcloud | LXC 102 | 192.168.167.102          | Nextcloud + MariaDB (Docker, :8080)            | Debian 12      |
+| Proxy-Nginx    | LXC 103 | 192.168.167.103          | Nginx reverse proxy + TLS                      | Debian 12      |
+| Monitor-Zabbix | LXC 105 | 192.168.167.105          | Zabbix monitoring server                       | Debian 12      |
+| Secrets-Vault  | LXC 106 | 192.168.167.106          | HashiCorp Vault (PKI for `*.home`)             | Debian 12      |
+| Cloud-Floci    | LXC 107 | 192.168.167.107          | Cloud-Floci (LocalStack replacement, :4566)    | Debian 12      |
+| Dash-Homepage  | LXC 108 | 192.168.167.108          | Homepage dashboard (Docker, :3000)             | Debian 12      |
 
 Hardware: AMD Ryzen 5 3400G, 16 GB RAM, single node.
 
@@ -70,12 +70,12 @@ Internet ────► │  ISP CPE router      │  5G CPE
                           │
                ┌──────────▼───────────┐
                │ Raspberry Pi bastion  │  NetBird routing peer (100.99.79.192)
-               │ 192.168.1.253         │  routes 192.168.1.0/24 to the NetBird mesh
+               │ 192.168.167.253         │  routes 192.168.167.0/24 to the NetBird mesh
                └───────────────────────┘
 ```
 
-LAN: `192.168.1.0/24`
-DNS: `192.168.1.253` (AdGuard Home on the Pi bastion)
+LAN: `192.168.167.0/24`
+DNS: `192.168.167.253` (AdGuard Home on the Pi bastion)
 Remote access: NetBird mesh (via Pi bastion)
 TLS: Custom CA (`~/homelab-ca/ca.crt`) + Vault PKI role `homelab-dot-home`, explicit SANs per service
 
@@ -85,8 +85,8 @@ TLS: Custom CA (`~/homelab-ca/ca.crt`) + Vault PKI role `homelab-dot-home`, expl
 
 | Domain              | Target                             |
 | ------------------- | ----------------------------------- |
-| `proxmox.home`      | Proxmox UI (192.168.1.252:8006)     |
-| `dns.home`          | AdGuard Home (Pi, 192.168.1.253)    |
+| `proxmox.home`      | Proxmox UI (192.168.167.252:8006)     |
+| `dns.home`          | AdGuard Home (Pi, 192.168.167.253)    |
 | `dysk.home`         | Nextcloud                           |
 | `grafana.home`      | Grafana (k3s)                       |
 | `prometheus.home`   | Prometheus (k3s)                    |
@@ -97,8 +97,8 @@ TLS: Custom CA (`~/homelab-ca/ca.crt`) + Vault PKI role `homelab-dot-home`, expl
 | `vault.home`        | HashiCorp Vault UI                  |
 | `floci.home`        | Cloud-Floci (LocalStack replacement)|
 
-Most `.home` domains → AdGuard rewrite → Nginx LXC (192.168.1.103) → upstream service; k3s services (`grafana`, `prometheus`, `n8n`, `traefik-k3s`) point straight at debian-01 (192.168.1.24).
-Resolved on the LAN directly, and off-LAN via the NetBird nameserver group (`home` → 192.168.1.253).
+Most `.home` domains → AdGuard rewrite → Nginx LXC (192.168.167.103) → upstream service; k3s services (`grafana`, `prometheus`, `n8n`, `traefik-k3s`) point straight at debian-01 (192.168.167.24).
+Resolved on the LAN directly, and off-LAN via the NetBird nameserver group (`home` → 192.168.167.253).
 
 ---
 
@@ -119,7 +119,7 @@ Resolved on the LAN directly, and off-LAN via the NetBird nameserver group (`hom
 
 AWS-compatible emulation via **Cloud-Floci** (open-source, MIT, replaces LocalStack Pro to avoid the persistence paywall). It speaks the LocalStack API, so existing tooling works unchanged.
 
-- Endpoint: `http://192.168.1.107:4566` (also `https://floci.home` and the legacy `https://localstack.home` via Nginx)
+- Endpoint: `http://192.168.167.107:4566` (also `https://floci.home` and the legacy `https://localstack.home` via Nginx)
 - Data: Docker volume `floci-data` on LXC 107
 - Bootstrap resources (S3, IAM, SQS, DynamoDB): [`services/floci/init-floci.sh`](services/floci/init-floci.sh) — idempotent
 
@@ -186,8 +186,9 @@ Self-hosted **GitLab Runner** (in an LXC, LAN access) also runs real `terraform 
 - [x] NetBird mesh VPN via Raspberry Pi bastion (routing peer + DNS)
 - [x] GitHub Actions CI (gitleaks, Trivy IaC scan, ansible-lint)
 - [x] LXC renumbering (VMID = last IP octet), Terraform in sync with Proxmox
-- [ ] Proxmox host IP renumbering (.100 → .252) — host, SSH config, AdGuard rewrite and Terraform done; DHCP reservation and `/etc/hosts` on the node still pending
-- [ ] Fix `homepage.home` rewrite (points at k3s .24, Homepage now on LXC 108)
+- [x] Proxmox host IP renumbering (.100 → .252), incl. DHCP reservation, `/etc/hosts` and node certificate
+- [x] LAN renumbered `192.168.1.0/24` → `192.168.167.0/24` (no collisions when using NetBird from other networks)
+- [x] Fix `homepage.home` rewrite (now → Nginx → LXC 108)
 - [ ] Zabbix Agent2 on debian-01
 - [ ] GitLab CI/CD pipeline (self-hosted runner exists, pipeline still WIP)
 

@@ -1,9 +1,9 @@
 # Homepage
 
 Dashboard labu. Działa jako kontener Docker na **LXC 108 `Dash-Homepage`**
-(`192.168.1.108:3000`, SSH alias `dash-homepage`), katalog `~/homepage`.
+(`192.168.167.108:3000`, SSH alias `dash-homepage`), katalog `~/homepage`.
 
-Dostęp: **https://dash.home** (AdGuard → Nginx LXC 103 → `192.168.1.108:3000`).
+Dostęp: **https://dash.home** (AdGuard → Nginx LXC 103 → `192.168.167.108:3000`).
 
 ## Pliki
 
@@ -27,5 +27,5 @@ Homepage przeładowuje konfigurację sam, restart kontenera nie jest potrzebny.
 ## Legacy
 
 `homepage-values.yaml` to stare wartości Helm z czasów, gdy Homepage działał
-na k3s (debian-01, `192.168.1.24`). Zawiera IP sprzed renumeracji. Instancja
+na k3s (debian-01, `192.168.167.24`). Zawiera IP sprzed renumeracji. Instancja
 na k3s jest do wyłączenia — wtedy ten plik można usunąć.
