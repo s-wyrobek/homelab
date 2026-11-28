@@ -34,3 +34,16 @@ paths = [
   '''.*\.env\.example$''',
   '''.*terraform\.tfvars\.example$''',
 ]
+
+# Plaintext passwords/secrets in YAML/HCL/INI/env-style config.
+# Default gitleaks rules miss `password: 'value'` — that is how
+# services/homepage/homepage-values.yaml leaked live credentials (49741ca).
+[[rules]]
+id = "plaintext-password-in-config"
+description = "Plaintext password/secret assigned in a config file"
+regex = '''(?i)(?:password|passwd|pwd|secret|admin_pass)[\w-]*["']?\s*[:=]\s*["']?([^\s"'{}$<>]{8,})["']?'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["password", "passwd", "pwd", "secret", "admin_pass"]
+tags = ["password", "secret"]
+stopwords = ["change-me", "changeme", "change_me", "wstaw-tu", "example", "placeholder", "your-", "redacted"]

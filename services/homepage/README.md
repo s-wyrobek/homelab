@@ -26,6 +26,6 @@ Homepage przeładowuje konfigurację sam, restart kontenera nie jest potrzebny.
 
 ## Legacy
 
-`homepage-values.yaml` to stare wartości Helm z czasów, gdy Homepage działał
-na k3s (debian-01, `192.168.167.24`). Zawiera IP sprzed renumeracji. Instancja
-na k3s jest do wyłączenia — wtedy ten plik można usunąć.
+Stary `homepage-values.yaml` (Helm, k3s) został usunięty z repo 28.11.2026, bo zawierał
+jawne dane logowania. Dane z tego pliku są w historii gita i należy je uznać za
+skompromitowane.

@@ -17,3 +17,16 @@ homelab-ca/
 # AI
 CLAUDE.md
 *.tfstate.*
+
+# Local AI outputs / scratch
+Claude outputs/
+
+# Secrets & sensitive artefacts (defense in depth)
+.env.*
+!.env.example
+*.pem
+*.key
+*.snap
+kubeconfig
+k3s.yaml
+*.pre-167
